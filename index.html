@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #1d2671, #c33764);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      width: 350px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #c33764;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1d2671;
+    }
+
+    #qrcode {
+      margin-top: 20px;
+    }
+
+    #downloadBtn {
+      display: none;
+      background: green;
+      margin-top: 15px;
+    }
+
+    #downloadBtn:hover {
+      background: darkgreen;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 14px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>QR Code Generator</h2>
+
+    <input type="text" id="linkInput" placeholder="Enter your link here..." />
+
+    <button onclick="generateQR()">Generate QR Code</button>
+
+    <div id="qrcode"></div>
+
+    <button id="downloadBtn" onclick="downloadQR()">Download QR Code</button>
+
+    <div class="footer">Made by Mohammad Samee ❤️</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+  <script>
+    let qr;
+
+    function generateQR() {
+      let link = document.getElementById("linkInput").value;
+      let qrDiv = document.getElementById("qrcode");
+      let downloadBtn = document.getElementById("downloadBtn");
+
+      qrDiv.innerHTML = "";
+      downloadBtn.style.display = "none";
+
+      if (link.trim() === "") {
+        alert("Please enter a link!");
+        return;
+      }
+
+      qr = new QRCode(qrDiv, {
+        text: link,
+        width: 200,
+        height: 200,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      setTimeout(() => {
+        downloadBtn.style.display = "block";
+      }, 500);
+    }
+
+    function downloadQR() {
+      let qrImg = document.querySelector("#qrcode img");
+
+      if (qrImg) {
+        let link = document.createElement("a");
+        link.href = qrImg.src;
+        link.download = "qrcode.png";
+        link.click();
+      } else {
+        alert("Generate QR Code first!");
+      }
+    }
+  </script>
+</body>
+</html>
